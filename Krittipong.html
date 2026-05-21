@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คณิตศาสตร์ ม.ปลาย - Math Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Prompt:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        :root {
+            --primary-white: #ffffff;
+            --primary-blue: #e0f2fe;
+            --accent-color: #0ea5e9;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            background-color: var(--primary-white);
+            color: var(--text-dark);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border: 2px solid var(--accent-color);
+            opacity: 0;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .circle {
+            border-radius: 50%;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 5%;
+            animation-delay: 5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 10%;
+            right: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: translateY(-50px) rotate(180deg);
+                opacity: 0.4;
+            }
+        }
+
+        .card {
+            background: var(--primary-white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), #06b6d4);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .nav-button {
+            background: white;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .nav-button:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .nav-button.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .topic-content {
+            background: var(--primary-blue);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .topic-content h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .topic-content p {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .formula-box {
+            background: white;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .example-box strong {
+            color: #d68910;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-color);
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            gap: 12px;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .progress-bar {
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #06b6d4);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                    ∑
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">Math Hub</h1>
+            </div>
+            <nav class="hidden md:flex gap-3">
+                <button class="nav-button active" onclick="showSection('home')">หน้าแรก</button>
+                <button class="nav-button" onclick="showSection('topics')">บทเรียน</button>
+            </nav>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-6 py-12">
+
+        <!-- Home Section -->
+        <div id="home" class="content-section active">
+            <!-- Hero Section -->
+            <div class="hero-section rounded-3xl mb-12 p-12 md:p-16 relative">
+                <div class="floating-shapes">
+                    <div class="shape circle"></div>
+                    <div class="shape circle"></div>
+                    <div class="shape circle"></div>
+                </div>
+
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">ยินดีต้อนรับสู่ Math Hub</h2>
+                    <p class="text-lg text-gray-600 mb-8 max-w-2xl">เว็บไซต์รวบรวมเนื้อหาคณิตศาสตร์ ม.ปลาย
+                        ที่ออกแบบมาเพื่อให้ท่านเรียนรู้ได้อย่างมีความสุข</p>
+                    <button onclick="showSection('topics')"
+                        class="bg-gradient-to-r from-blue-400 to-blue-500 text-white px-8 py-3 rounded-lg font-bold text-lg hover:shadow-lg transition-all hover:scale-105">
+                        เริ่มเรียนตอนนี้
+                    </button>
+                </div>
+            </div>
+
+            <!-- Topics Grid -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 mb-8">บทเรียนหลัก</h3>
+                <div class="grid-container">
+                    <!-- Sets -->
+                    <div class="card p-6 cursor-pointer" onclick="openTopic('sets')">
+                        <div class="icon-box">
+                            <span>∈</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">เซต</h4>
+                        <p class="text-gray-600 text-sm">ความเข้าใจพื้นฐานเกี่ยวกับเซต ประเภท และการดำเนินการ</p>
+                    </div>
+
+                    <!-- Logic -->
+                    <div class="card p-6 cursor-pointer" onclick="openTopic('logic')">
+                        <div class="icon-box">
+                            <span>⟹</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">ตรรกศาสตร์</h4>
+                        <p class="text-gray-600 text-sm">ประพจน์ ตัวเชื่อม และการให้เหตุผล</p>
+                    </div>
+
+                    <!-- Counting -->
+                    <div class="card p-6 cursor-pointer" onclick="openTopic('counting')">
+                        <div class="icon-box">
+                            <span>!</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">หลักการนับเบื้องต้น</h4>
+                        <p class="text-gray-600 text-sm">การบวก การคูณ การเรียงสับเปลี่ยน และการจัดหมู่</p>
+                    </div>
+
+                    <!-- Probability -->
+                    <div class="card p-6 cursor-pointer" onclick="openTopic('probability')">
+                        <div class="icon-box">
+                            <span>P</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">ความน่าจะเป็น</h4>
+                        <p class="text-gray-600 text-sm">ปริภูมิตัวอย่าง ความน่าจะเป็นของเหตุการณ์</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topics Section -->
+        <div id="topics" class="content-section">
+            <div class="mb-8 flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
+                <span class="text-2xl">←</span>
+                <span class="text-lg font-semibold text-gray-600">กลับไปหน้าแรก</span>
+            </div>
+
+            <!-- Sets Content -->
+            <div id="sets-content" class="topic-view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">เซต (Sets)</h2>
+
+                <div class="topic-content">
+                    <h3>ความหมายของเซต</h3>
+                    <p>เซต คือ กลุ่มของสิ่งของที่มีการกำหนดไว้อย่างชัดเจน เรียกสมาชิกของเซต
+                        สัญลักษณ์ที่ใช้เขียนเซตอยู่ในวงเล็บปีกกา { }</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>การเขียนแทนเซต</h3>
+                    <p><strong>วิธีแจกแจงสมาชิก:</strong> A = {1, 2, 3, 4, 5}</p>
+                    <p><strong>วิธีบอกเงื่อนไข:</strong> B = {x | x เป็นจำนวนเต็มบวกที่น้อยกว่า 6}</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ประเภทของเซต</h3>
+                    <p><strong>เซตว่าง (Empty Set):</strong> เซตที่ไม่มีสมาชิก เขียนแทนด้วย ∅ หรือ { }</p>
+                    <p><strong>เซตจำกัด:</strong> เซตที่สามารถนับจำนวนสมาชิกได้</p>
+                    <p><strong>เซตอนันต์:</strong> เซตที่มีจำนวนสมาชิกไม่มีที่สิ้นสุด</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ความสัมพันธ์ระหว่างเซต</h3>
+                    <div class="formula-box">A ⊆ B หมายความว่า สมาชิกทุกตัวของ A เป็นสมาชิกของ B</div>
+                    <div class="formula-box">A = B หมายความว่า A ⊆ B และ B ⊆ A</div>
+                    <p style="margin-top: 15px;"><strong>เซตย่อย (Subset):</strong> เซต A เป็นเซตย่อยของเซต B
+                        เขียนแทนด้วย A ⊆ B</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>การดำเนินการของเซต</h3>
+                    <p><strong>ยูเนียน (Union):</strong> A ∪ B = {x | x ∈ A หรือ x ∈ B}</p>
+                    <p><strong>อินเตอร์เซกชัน (Intersection):</strong> A ∩ B = {x | x ∈ A และ x ∈ B}</p>
+                    <p><strong>ส่วนเติมเต็ม (Complement):</strong> A' = {x ∈ U | x ∉ A}</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>ตัวอย่าง:</strong>
+                    <p>ให้ A = {1, 2, 3, 4} และ B = {3, 4, 5, 6}</p>
+                    <p>A ∪ B = {1, 2, 3, 4, 5, 6}</p>
+                    <p>A ∩ B = {3, 4}</p>
+                </div>
+            </div>
+
+            <!-- Logic Content -->
+            <div id="logic-content" class="topic-view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">ตรรกศาสตร์ (Logic)</h2>
+
+                <div class="topic-content">
+                    <h3>ประพจน์ (Proposition)</h3>
+                    <p>ประพจน์ คือ ประโยคบอกเล่าหรือประโยคปฏิเสธที่มีค่าความจริงเป็นจริง (T) หรือเท็จ (F)
+                        อย่างใดอย่างหนึ่ง</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ตัวเชื่อมประพจน์</h3>
+                    <p><strong>และ (AND, ∧):</strong> p ∧ q จริงเฉพาะเมื่อ p และ q ต่างจริง</p>
+                    <p><strong>หรือ (OR, ∨):</strong> p ∨ q เท็จเฉพาะเมื่อ p และ q ต่างเท็จ</p>
+                    <p><strong>นิเสธ (NOT, ¬):</strong> ¬p มีค่าความจริงตรงข้ามกับ p</p>
+                    <p><strong>ถ้า...แล้ว (IF...THEN, ⟹):</strong> p ⟹ q เท็จเฉพาะเมื่อ p จริง และ q เท็จ</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ตารางค่าความจริง</h3>
+                    <p><strong>p ∧ q (AND):</strong></p>
+                    <div style="margin-top: 10px; font-family: monospace; line-height: 2;">
+                        T ∧ T = T<br>
+                        T ∧ F = F<br>
+                        F ∧ T = F<br>
+                        F ∧ F = F
+                    </div>
+                </div>
+
+                <div class="topic-content">
+                    <h3>สัจนิรันดร์ (Tautology)</h3>
+                    <p>เป็นรูปแบบของประพจน์ที่มีค่าความจริงเป็นจริงเสมอ ไม่ว่า p และ q จะมีค่าความจริงอย่างไร</p>
+                    <div class="formula-box">p ∨ ¬p = T (สัจนิรันดร์)</div>
+                </div>
+
+                <div class="example-box">
+                    <strong>ตัวอย่าง:</strong>
+                    <p>ให้ p: "2 + 2 = 4" (จริง)</p>
+                    <p>q: "กรุงเทพเป็นหลวงประเทศไทย" (จริง)</p>
+                    <p>p ∧ q = จริง</p>
+                </div>
+            </div>
+
+            <!-- Counting Content -->
+            <div id="counting-content" class="topic-view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">หลักการนับเบื้องต้น (Counting Principles)</h2>
+
+                <div class="topic-content">
+                    <h3>หลักการบวก (Addition Principle)</h3>
+                    <p>ถ้างานหนึ่งสามารถแบ่งเป็น n วิธี โดยแต่ละวิธีไม่ซ้ำกันแล้ว จำนวนวิธีทั้งหมดคือ n₁ + n₂ + ... + nₖ
+                        วิธี</p>
+                    <div class="formula-box">ถ้า A ∩ B = ∅ แล้ว |A ∪ B| = |A| + |B|</div>
+                </div>
+
+                <div class="topic-content">
+                    <h3>หลักการคูณ (Multiplication Principle)</h3>
+                    <p>ถ้างานหนึ่งประกอบด้วย k ขั้นตอน ขั้นตอนที่ 1 มี n₁ วิธี ขั้นตอนที่ 2 มี n₂ วิธี
+                        เป็นเช่นนี้ไปเรื่อย ๆ แล้วจำนวนวิธีทั้งหมดคือ n₁ × n₂ × ... × nₖ วิธี</p>
+                    <div class="formula-box">จำนวนวิธี = n₁ × n₂ × ... × nₖ</div>
+                </div>
+
+                <div class="topic-content">
+                    <h3>การเรียงสับเปลี่ยน (Permutation)</h3>
+                    <p>การเรียงสับเปลี่ยน r สิ่งจาก n สิ่งที่แตกต่างกัน เขียนแทนด้วย Pₙᵣ หรือ P(n,r)</p>
+                    <div class="formula-box">Pₙᵣ = n!/(n-r)!</div>
+                    <p style="margin-top: 15px;"><strong>กรณีพิเศษ:</strong> เมื่อ r = n แล้ว Pₙₙ = n!</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>การจัดหมู่ (Combination)</h3>
+                    <p>การจัดหมู่ r สิ่งจาก n สิ่งที่แตกต่างกัน เขียนแทนด้วย Cₙᵣ หรือ C(n,r)</p>
+                    <div class="formula-box">Cₙᵣ = n!/(r!(n-r)!)</div>
+                    <p style="margin-top: 15px;"><strong>ความสัมพันธ์:</strong> Cₙᵣ = Pₙᵣ/r!</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>ตัวอย่าง Permutation:</strong>
+                    <p>จำนวนวิธีจัดเรียง 3 ตัวอักษรจาก A, B, C, D</p>
+                    <p>P₄³ = 4!/(4-3)! = 24/1 = 24 วิธี</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>ตัวอย่าง Combination:</strong>
+                    <p>จำนวนวิธีเลือก 2 คนจากกลุ่ม 5 คน</p>
+                    <p>C₅² = 5!/(2!3!) = 120/12 = 10 วิธี</p>
+                </div>
+            </div>
+
+            <!-- Probability Content -->
+            <div id="probability-content" class="topic-view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">ความน่าจะเป็น (Probability)</h2>
+
+                <div class="topic-content">
+                    <h3>ปริภูมิตัวอย่าง (Sample Space)</h3>
+                    <p>ปริภูมิตัวอย่าง คือ เซตของผลลัพธ์ที่อาจเป็นไปได้ทั้งหมดของการทดลองสุ่ม เขียนแทนด้วย S</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>เหตุการณ์ (Event)</h3>
+                    <p>เหตุการณ์ คือ เซตย่อยของปริภูมิตัวอย่าง เขียนแทนด้วยอักษรใหญ่เช่น A, B, E เป็นต้น</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ความน่าจะเป็นของเหตุการณ์</h3>
+                    <p>ความน่าจะเป็นของเหตุการณ์ A หมายถึง อัตราส่วนระหว่างจำนวนผลลัพธ์ที่เป็นเหตุการณ์ A
+                        กับจำนวนผลลัพธ์ทั้งหมด</p>
+                    <div class="formula-box">P(A) = n(A)/n(S)</div>
+                    <p style="margin-top: 15px;">เมื่อ n(A) = จำนวนผลลัพธ์ของเหตุการณ์ A<br>
+                        n(S) = จำนวนผลลัพธ์ทั้งหมดในปริภูมิตัวอย่าง</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>สมบัติของความน่าจะเป็น</h3>
+                    <p><strong>1.</strong> 0 ≤ P(A) ≤ 1 สำหรับทุกเหตุการณ์ A</p>
+                    <p><strong>2.</strong> P(S) = 1 (ความน่าจะเป็นของปริภูมิตัวอย่าง)</p>
+                    <p><strong>3.</strong> P(∅) = 0 (ความน่าจะเป็นของเหตุการณ์ว่าง)</p>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ความน่าจะเป็นของเหตุการณ์ประสม</h3>
+                    <p><strong>ความน่าจะเป็นของ A หรือ B:</strong></p>
+                    <div class="formula-box">P(A ∪ B) = P(A) + P(B) - P(A ∩ B)</div>
+                    <p style="margin-top: 15px;"><strong>เมื่อ A และ B เป็นเหตุการณ์ที่เกิดขึ้นพร้อมกันไม่ได้:</strong>
+                    </p>
+                    <div class="formula-box">P(A ∪ B) = P(A) + P(B)</div>
+                </div>
+
+                <div class="topic-content">
+                    <h3>ความน่าจะเป็นของเหตุการณ์นิเสธ</h3>
+                    <div class="formula-box">P(A') = 1 - P(A)</div>
+                    <p style="margin-top: 15px;">เมื่อ A' คือ เหตุการณ์ที่ไม่เป็นเหตุการณ์ A</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>ตัวอย่าง:</strong>
+                    <p>โยนลูกเต๋า 1 ลูก จงหาความน่าจะเป็นที่ได้แต้มเป็นเลขคู่</p>
+                    <p>S = {1, 2, 3, 4, 5, 6} , n(S) = 6</p>
+                    <p>A = {2, 4, 6} , n(A) = 3</p>
+                    <p>P(A) = 3/6 = 1/2</p>
+                </div>
+
+                <div class="example-box">
+                    <strong>ตัวอย่าง 2:</strong>
+                    <p>หยิบไพ่ 1 ใบจากสำรับ 52 ใบ จงหาความน่าจะเป็นที่ได้ไพ่โพดำ</p>
+                    <p>n(S) = 52</p>
+                    <p>n(A) = 13 (จำนวนไพ่โพดำในสำรับ)</p>
+                    <p>P(A) = 13/52 = 1/4</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p style="text-align:center; padding:3px 0; margin: 5px 0 0 0; background-color:pink; border-radius: 5px;">
+            &copy;
+            <span id="footer-year"></span> พัฒนาโดย นายธีระภัทร มะลิมาตย์
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+        // Navigation and Section Management
+        function showSection(section) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Hide all topic views
+            document.querySelectorAll('.topic-view').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            if (section === 'home') {
+                document.querySelectorAll('.nav-button')[0].classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-button')[1].classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+            updateProgress();
+        }
+
+        // Open Topic
+        function openTopic(topic) {
+            // Change to topics section
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('topics').classList.add('active');
+
+            // Hide all topic views
+            document.querySelectorAll('.topic-view').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            // Show selected topic
+            document.getElementById(topic + '-content').classList.remove('hidden');
+
+            // Update nav
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-button')[1].classList.add('active');
+
+            window.scrollTo(0, 0);
+            updateProgress();
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progressFill').style.width = scrollPercent + '%';
+        }
+
+        // Scroll event listener
+        window.addEventListener('scroll', updateProgress);
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+
+</html>
